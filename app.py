@@ -25,6 +25,7 @@ def send_email():
     name = data.get('user_name')
     email = data.get('user_email')
     phone = data.get('user_phone', 'N/A')
+    subject = (data.get('subject') or '').strip()
     message = data.get('message')
 
     # Block disposable/spam domains
@@ -42,8 +43,8 @@ def send_email():
         return jsonify({"status": "error", "message": "Server configuration error."}), 500
 
     # 3. Format the Email
-    msg = MIMEText(f"Name: {name}\nEmail: {email}\nPhone: {phone}\n\nMessage:\n{message}")
-    msg['Subject'] = f"New Portfolio Message from {name}"
+    msg = MIMEText(f"Name: {name}\nEmail: {email}\nPhone: {phone}\nSubject: {subject or 'N/A'}\n\nMessage:\n{message}")
+    msg['Subject'] = f"Portfolio: {subject}" if subject else f"New Portfolio Message from {name}"
     msg['From'] = sender_email
     msg['To'] = sender_email # You are sending it to yourself
 

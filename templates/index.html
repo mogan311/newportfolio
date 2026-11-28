@@ -3,523 +3,486 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
+    <meta name="description" content="Mogan Janarthanan — DevOps Engineer & Freelance Web Developer specializing in AWS, CI/CD automation, Terraform, and modern web applications.">
+    <title>Mogan Janarthanan | DevOps Engineer &amp; Freelance Developer</title>
     <link rel="stylesheet" href="/static/style.css">
     <link rel="icon" href="/static/mickey.jpeg">
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@200;300&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Libre+Franklin:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-
-
 </head>
 
-
 <body>
-    <div class="options">
-        <h1>Mogan's Portfolio</h1>
-        <ul>
-            <li>
-                <a href="#home">Home</a>
-            </li>
-            <li>
-                <a href="#skills">Skills</a>
-            </li>
-            <li>
-                <a href="#project">Projects</a>
-            </li>
-            <li>
-                <a href="#freelancing">Freelancing</a>
-            </li>
-            <li>
-                <a href="#experience">Experience</a>
-            </li>
-            <li>
-                <a href="#contact">Contact</a>
-            </li>
-        </ul>
-    </div>
-
-    <div class="intro" id="home">
-        <h1 class="name">Mogan Janarthanan</h1>
-        <h2 class="role">Devops Engineer</h2>
-        <h3>Location : Chennai - 600063</h3>
-        <h3>Phno. : +91 9080846985</h3>
-        <p></p>
-        <a href="#contact"><i class="fa fa-paper-plane"></i> Email-contact</a>
-        <a href="https://www.linkedin.com/in/mogan-j-711mic2004" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-        <a href="https://github.com/mogan311" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-        <a href="/static/Mogan_Resume1.pdf" download="Mogan_Resume1.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-arrow-down"></i> Resume</a>
-
-        <img src="/static/image1.jpeg" class="photo" alt="picture">
-
-    </div>
-
-    <div class="beigebackgroundcolor">
-            <h1>
-                About Me
-            </h1>
-            <p>
-                Passionate about the intersection of software 
-                development and system operations. I specialize 
-                in leveraging automation to solve complex 
-                infrastructure challenges. Driven by the 
-                "automate everything" philosophy, I am dedicated 
-                to building scalable, secure, and efficient cloud 
-                environments using AWS and modern DevOps toolchains. 
-                A fast learner with a proven ability to adapt engineering 
-                logic to cloud-native technologies.
-            </p>
-            <h2>
-                Education
-            </h2>
-            <ul>
-                <li class="degree">
-                    Bachelor of Engineering
-                </li><br>
-                <li class="department">
-                    Electronics and Communication Engineering
-                </li><br>
-                <li class="collegename">
-                    Kongunadu College of Engineering and Technology
-                </li><br>
-                <li class="collegeplace">
-                    Trichy - 621215
-                </li>
+    <!-- Top Glassmorphic Sticky Navbar -->
+    <header class="options" id="navbar">
+        <a href="#home" class="brand-logo">Mogan's <span>Portfolio</span></a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav aria-label="Primary Navigation">
+            <ul id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#project" class="nav-link">Projects</a></li>
+                <li><a href="#freelancing" class="nav-link">Freelancing</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
             </ul>
-            <div class="cgpabox">
-                <h3>CGPA</h3>
-                <h4>7.9/10</h4>
+        </nav>
+    </header>
+
+    <!-- Hero Backdrop Band -->
+    <div class="hero-backdrop" id="home">
+        <section class="intro">
+            <div class="intro-content">
+                <div class="hero-eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    Available for DevOps &amp; Freelance Projects
+                </div>
+                <h1 class="name">Mogan Janarthanan</h1>
+                <h2 class="role">DevOps Engineer</h2>
+
+                <div class="hero-meta">
+                    <div class="meta-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Chennai - 600063</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 9080846985</span>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#contact" class="hero-link hero-link--primary">
+                        <i class="fa fa-paper-plane"></i>
+                        <span>Contact Me</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mogan-j-711mic2004" target="_blank" rel="noopener noreferrer" class="hero-link">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/mogan311" target="_blank" rel="noopener noreferrer" class="hero-link">
+                        <i class="fa-brands fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="/static/Mogan_Resume1.pdf" download="Mogan_Resume1.pdf" target="_blank" rel="noopener noreferrer" class="hero-link hero-link--accent">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        <span>Resume</span>
+                    </a>
+                </div>
             </div>
+
+            <div class="photo-frame">
+                <div class="photo-glow"></div>
+                <img src="/static/image1.jpeg" class="photo" alt="Mogan Janarthanan portrait">
+            </div>
+        </section>
     </div>
 
-    <center>
-        <h1 class="skills" id="skills">Skills & Tools</h1>
-    </center>
-
-
-    <div class="container">
-
-
-        <!-- Here we are creating the box that is used to to carry the skills of mickey -->
-        <div class="skillsouterbox">
-            <h1>DevOps & Clouds</h1>
-
-            <div class="skillsinnerbox" data-target="aws" style="cursor: pointer;">
-                <i data-lucide="cloud"></i>
-                <span>AWS</span>
+    <!-- About & Education Section -->
+    <section class="beigebackgroundcolor">
+        <div class="section-container about-grid">
+            <div class="about-block reveal-item">
+                <span class="section-kicker">Introduction</span>
+                <h2 class="section-title">About Me</h2>
+                <p>
+                    Passionate about the intersection of software development and system operations, I specialize
+                    in leveraging automation to solve complex infrastructure challenges. Driven by the
+                    "automate everything" philosophy, I am dedicated to building scalable, secure, and efficient cloud
+                    environments using AWS and modern DevOps toolchains. A fast learner with a proven ability to adapt
+                    engineering logic to cloud-native technologies.
+                </p>
             </div>
 
-            <div class="skillsinnerbox" data-target="maven" style="cursor: pointer;">
-                <i data-lucide="package"></i>
-                <span>Maven</span>
-            </div>
+            <div class="education-wrapper reveal-item" style="--card-delay: 0.15s;">
+                <div class="education-details">
+                    <span class="section-kicker">Academic Background</span>
+                    <h2 class="section-title">Education</h2>
+                    <ul class="edu-list">
+                        <li class="degree">Bachelor of Engineering</li>
+                        <li class="department">Electronics and Communication Engineering</li>
+                        <li class="collegename">Kongunadu College of Engineering and Technology</li>
+                        <li class="collegeplace"><i class="fa-solid fa-location-dot"></i> Trichy - 621215</li>
+                    </ul>
+                </div>
 
-            <div class="skillsinnerbox" data-target="jenkins" style="cursor: pointer;">
-                <i data-lucide="server-cog"></i>
-                <span>Jenkins</span>
+                <div class="cgpabox">
+                    <span class="cgpa-label">CGPA</span>
+                    <div class="cgpa-score">7.9<span>/10</span></div>
+                </div>
             </div>
-
-            <!-- in up coming day we can try to add more tools in the Devops -->
         </div>
-        
+    </section>
 
-        <div class="skillsouterbox">
-            <h1>Version Control</h1>
+    <!-- Skills & Tools Section -->
+    <section class="skills-section" id="skills">
+        <div class="section-header reveal-item">
+            <span class="section-kicker">Technical Stack</span>
+            <h2 class="skills">Skills &amp; Tools</h2>
+            <p class="section-subtitle">Click any tool card to explore core capabilities and workflows</p>
+        </div>
 
-            <div class="skillsinnerbox" data-target="git" style="cursor: pointer;">
-                <i data-lucide="git-branch"></i>
-                <span>Git</span>
+        <div class="container">
+            <div class="skillsouterbox reveal-item" style="--card-delay: 0.05s;">
+                <div class="skill-card-head">
+                    <span class="skill-category-icon"><i data-lucide="cloud-cog"></i></span>
+                    <h3>DevOps &amp; Cloud</h3>
+                </div>
+
+                <button type="button" class="skillsinnerbox" data-target="aws">
+                    <i data-lucide="cloud"></i>
+                    <span>AWS</span>
+                    <i class="fa-solid fa-chevron-right skill-arrow"></i>
+                </button>
+
+                <button type="button" class="skillsinnerbox" data-target="maven">
+                    <i data-lucide="package"></i>
+                    <span>Maven</span>
+                    <i class="fa-solid fa-chevron-right skill-arrow"></i>
+                </button>
+
+                <button type="button" class="skillsinnerbox" data-target="jenkins">
+                    <i data-lucide="server-cog"></i>
+                    <span>Jenkins</span>
+                    <i class="fa-solid fa-chevron-right skill-arrow"></i>
+                </button>
             </div>
 
-            <div class="skillsinnerbox" style="cursor: pointer;">
-                <a href="https://github.com/mogan311" target="_blank" class="github">
+            <div class="skillsouterbox reveal-item" style="--card-delay: 0.15s;">
+                <div class="skill-card-head">
+                    <span class="skill-category-icon"><i data-lucide="git-fork"></i></span>
+                    <h3>Version Control</h3>
+                </div>
+
+                <button type="button" class="skillsinnerbox" data-target="git">
+                    <i data-lucide="git-branch"></i>
+                    <span>Git</span>
+                    <i class="fa-solid fa-chevron-right skill-arrow"></i>
+                </button>
+
+                <a href="https://github.com/mogan311" target="_blank" rel="noopener noreferrer" class="skillsinnerbox github">
                     <i data-lucide="git-commit" class="githubsymbol"></i>
-                    <span>Git-Hub</span>
+                    <span>GitHub</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square skill-arrow"></i>
                 </a>
             </div>
-        </div>
 
-        <div class="skillsouterbox">
-            <h1>Monitoring</h1>
+            <div class="skillsouterbox reveal-item" style="--card-delay: 0.25s;">
+                <div class="skill-card-head">
+                    <span class="skill-category-icon"><i data-lucide="radar"></i></span>
+                    <h3>Monitoring</h3>
+                </div>
 
-            <div class="skillsinnerbox">
-                <i data-lucide="bar-chart"></i>
-                <span>Prometheus</span>
+                <button type="button" class="skillsinnerbox" data-target="prometheus">
+                    <i data-lucide="bar-chart"></i>
+                    <span>Prometheus</span>
+                    <i class="fa-solid fa-chevron-right skill-arrow"></i>
+                </button>
+
+                <button type="button" class="skillsinnerbox" data-target="grafana">
+                    <i data-lucide="activity"></i>
+                    <span>Grafana</span>
+                    <i class="fa-solid fa-chevron-right skill-arrow"></i>
+                </button>
             </div>
-
-            <div class="skillsinnerbox">
-                <i data-lucide="activity"></i>
-                <span>Grafana</span>
-            </div>
         </div>
+    </section>
 
-    </div>
-
-    <!-- here is the sub function of the skill will be return here -->
-
-    <div id="dark-overlay">
-
+    <!-- Skill Detail Modals -->
+    <div id="dark-overlay" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="skill-popup" id="popup-aws">
+            <button type="button" class="popup-close" aria-label="Close popup">&times;</button>
             <h2>AWS</h2>
             <div class="skill-tree">
                 <div class="skill-node">EC2 (Elastic Compute Cloud)</div>
                 <div class="skill-node">S3 (Simple Storage Service)</div>
-                <div class="skill-node">Lambda</div>
+                <div class="skill-node">AWS Lambda</div>
                 <div class="skill-node">VPC (Virtual Private Cloud)</div>
-                <div class="skill-node">IAM (identify and Access Managament)</div>
+                <div class="skill-node">IAM (Identity and Access Management)</div>
                 <div class="skill-node">CloudFront</div>
                 <div class="skill-node">CloudWatch</div>
                 <div class="skill-node">DynamoDB</div>
-                <div class="skill-node">Aurora and RDS</div>
-                <div class="skill-node">SNS (Simple Notification System)</div>
+                <div class="skill-node">Aurora &amp; RDS</div>
+                <div class="skill-node">SNS (Simple Notification Service)</div>
                 <div class="skill-node">EFS (Elastic File System)</div>
             </div>
         </div>
 
         <div class="skill-popup" id="popup-maven">
+            <button type="button" class="popup-close" aria-label="Close popup">&times;</button>
             <h2>Maven</h2>
             <div class="skill-tree">
                 <div class="skill-node">POM.xml (Project Object Model)</div>
-                <div class="skill-node">Sonarqube(For testing the build)</div>
-                <div class="skill-node">Nexus(Creating the repository)</div>
-                <div class="skill-node">Tomcat</div>
-                <div class="skill-node">Dependencies</div>
-                <div class="skill-node">Plugins</div>
+                <div class="skill-node">SonarQube (Code quality &amp; static analysis)</div>
+                <div class="skill-node">Nexus (Artifact repository management)</div>
+                <div class="skill-node">Apache Tomcat Deployment</div>
+                <div class="skill-node">Dependency Management</div>
+                <div class="skill-node">Build Plugins &amp; Lifecycles</div>
             </div>
         </div>
 
         <div class="skill-popup" id="popup-jenkins">
+            <button type="button" class="popup-close" aria-label="Close popup">&times;</button>
             <h2>Jenkins</h2>
             <div class="skill-tree">
-                <div class="skill-node">Pipelines</div>
-                <div class="skill-node">CI/CD</div>
-                <div class="skill-node">Plugins</div>
-                <div class="skill-node">Nodes</div>
+                <div class="skill-node">Declarative &amp; Scripted Pipelines</div>
+                <div class="skill-node">CI/CD Automation</div>
+                <div class="skill-node">Plugin Ecosystem Integration</div>
+                <div class="skill-node">Distributed Build Nodes</div>
             </div>
         </div>
 
         <div class="skill-popup" id="popup-git">
+            <button type="button" class="popup-close" aria-label="Close popup">&times;</button>
             <h2>Git</h2>
             <div class="skill-tree">
-                <div class="skill-node">Collaboration</div>
-                <div class="skill-node">Versioning</div>
-                <div class="skill-node">Integrity</div>
-                <div class="skill-node">Workflow</div>
-                <div class="skill-node">Accountability</div>
-                <div class="skill-node">Optimization</div>
+                <div class="skill-node">Branching &amp; Collaboration</div>
+                <div class="skill-node">Release Versioning</div>
+                <div class="skill-node">Commit Integrity &amp; Hooks</div>
+                <div class="skill-node">Gitflow &amp; Trunk Workflows</div>
+                <div class="skill-node">Auditability &amp; Accountability</div>
+                <div class="skill-node">Repository Optimization</div>
+            </div>
+        </div>
+
+        <div class="skill-popup" id="popup-prometheus">
+            <button type="button" class="popup-close" aria-label="Close popup">&times;</button>
+            <h2>Prometheus</h2>
+            <div class="skill-tree">
+                <div class="skill-node">Time-Series Metrics Collection</div>
+                <div class="skill-node">Node Exporter &amp; Target Scraping</div>
+                <div class="skill-node">PromQL Queries</div>
+                <div class="skill-node">Threshold Alerting Rules</div>
+            </div>
+        </div>
+
+        <div class="skill-popup" id="popup-grafana">
+            <button type="button" class="popup-close" aria-label="Close popup">&times;</button>
+            <h2>Grafana</h2>
+            <div class="skill-tree">
+                <div class="skill-node">Interactive Telemetry Dashboards</div>
+                <div class="skill-node">CPU, Memory &amp; Uptime Visualization</div>
+                <div class="skill-node">Prometheus Data Source Integration</div>
+                <div class="skill-node">Anomaly Alerts &amp; Notifications</div>
             </div>
         </div>
     </div>
 
-    <!-- Here we are going to create the Myproject section -->
-    
-    <center>
-        <h1 class="projectname" id="project">My Projects</h1>
-    </center>
+    <!-- My Projects Section -->
+    <section class="projects-section" id="project">
+        <div class="section-header reveal-item">
+            <span class="section-kicker">Engineering Work</span>
+            <h2 class="projectname">My Projects</h2>
+        </div>
 
-    <!-- here we are going to create the two projects like acedamic and devops -->
+        <div class="projecttitlebox reveal-item">
+            <button type="button" class="academic active">Academic Projects</button>
+            <button type="button" class="devops">DevOps Projects</button>
+        </div>
 
-    <div class="projecttitlebox">
-        <button class="academic">Academic Projects</button>
-        <button class="devops">DevOps Projects</button>
-    </div>
-
-
-<!--Automatic Blind Time wreck control system  -->
-
-
-    <div id="academic-container">
-        <div class="projectouterbox">
-            <div class="mainbox">
-                <div class="projecticonbox">
-                    <i data-lucide="calendar"></i>
+        <div id="academic-container">
+            <div class="projectouterbox reveal-item">
+                <div class="mainbox">
+                    <div class="projecticonbox">
+                        <i data-lucide="calendar"></i>
+                    </div>
+                    <div class="projecttitlearea">
+                        <h3>Automatic Blind Time Wreck Control System</h3>
+                        <span>14-09-2023</span>
+                    </div>
+                    <div class="dropdown">
+                        <i data-lucide="chevron-down"></i>
+                    </div>
                 </div>
-
-                <div class="projecttitlearea">
-                    <h2>Automatic Blind Time Wreck Control System</h2>
-                    <span>14-09-2023</span>
-                </div>
-                <div class="dropdown">
-                    <i data-lucide="chevron-down"></i>
+                <div class="subbox">
+                    <p>
+                        The Automatic Blind Time Wreck Control System is designed to improve road safety during low-visibility conditions like fog.
+                        It uses sensors to detect nearby vehicles and continuously monitor the distance between them.
+                        When a vehicle comes too close, the system automatically reduces the engine RPM to slow down the car.
+                        This helps in maintaining a safe distance and prevents sudden collisions.
+                        The system provides a simple and cost-effective solution to reduce accidents and improve driving safety.
+                    </p>
                 </div>
             </div>
-            <div class="subbox">
-                <p>The Automatic Blind Time Wreck Control System is designed to improve road safety during low-visibility conditions like fog.
-                    It uses sensors to detect nearby vehicles and continuously monitor the distance between them.
-                    When a vehicle comes too close, the system automatically reduces the engine RPM to slow down the car.
-                    This helps in maintaining a safe distance and prevents sudden collisions.
-                    The system provides a simple and cost-effective solution to reduce accidents and improve driving safety.
-                </p>
+
+            <div class="projectouterbox reveal-item">
+                <div class="mainbox">
+                    <div class="projecticonbox">
+                        <i data-lucide="calendar"></i>
+                    </div>
+                    <div class="projecttitlearea">
+                        <h3>Automatic Blind Time Wreck Control System Using Odium</h3>
+                        <span>12-03-2024</span>
+                    </div>
+                    <div class="dropdown">
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                </div>
+                <div class="subbox">
+                    <p>
+                        The Automatic Blind Time Wreck Control System is developed to prevent road accidents that occur due to low-visibility conditions such as fog.
+                        In such situations, maintaining proper distance and lane discipline becomes difficult, leading to collisions.
+                        The proposed system uses sensors to detect nearby vehicles and obstacles in real time.
+                        Unlike existing systems that only provide alerts, this system introduces a magnetic repulsion mechanism to automatically maintain a safe distance between vehicles.
+                        This helps in reducing collision risks and improving road safety in poor-visibility conditions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="projectouterbox reveal-item">
+                <div class="mainbox">
+                    <div class="projecticonbox">
+                        <i data-lucide="calendar"></i>
+                    </div>
+                    <div class="projecttitlearea">
+                        <h3>Snazzy Glider Using Beckon</h3>
+                        <span>28-09-2024</span>
+                    </div>
+                    <div class="dropdown">
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                </div>
+                <div class="subbox">
+                    <p>
+                        The project "Snazzy Glider Using Beckon" is designed to create a wheeled glider system controlled through hand gestures using a flex sensor.
+                        This glider integrates DC motors for driving the wheels, a motor driver for precise motor control, and an LCD display to provide real-time visual feedback on movement directions and system status.
+                        The core of the system lies in the flex sensor, which captures hand gestures and translates them into corresponding movement commands.
+                        By bending the flex sensor in specific patterns, users can control the glider's direction forward, backward, left, and right without physical contact with a traditional controller.
+                        The LCD display adds an additional layer of user interaction, showing current movement commands and system diagnostics for a seamless experience.
+                    </p>
+                </div>
+            </div>
+
+            <div class="projectouterbox reveal-item">
+                <div class="mainbox">
+                    <div class="projecticonbox">
+                        <i data-lucide="calendar"></i>
+                    </div>
+                    <div class="projecttitlearea">
+                        <h3>Cerebrovascular Accident Detector Using FPGA</h3>
+                        <span>06-01-2025</span>
+                    </div>
+                    <div class="dropdown">
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                </div>
+                <div class="subbox">
+                    <p>
+                        An FPGA-based cerebrovascular accident detector for real-time stroke diagnosis and prediction is presented in this work.
+                        To identify abnormal cerebral activity suggestive of a stroke, the system integrates biomedical signal processing techniques and analyzes data from blood flow sensors and EEG.
+                        FPGA implementation guarantees high-speed processing, low latency, parallel computation, and energy efficiency compared to traditional microcontroller-based systems.
+                        Continuous physiological data monitoring is made possible by the optimized hardware architecture, which uses machine learning and digital signal processing (DSP) techniques to trigger immediate alerts when stroke irregularities are detected.
+                        To improve accessibility in clinical and home healthcare settings, the system can also connect with telemedicine platforms for remote patient monitoring.
+                    </p>
+                </div>
+            </div>
+
+            <div class="projectouterbox reveal-item">
+                <div class="mainbox">
+                    <div class="projecticonbox">
+                        <i data-lucide="calendar"></i>
+                    </div>
+                    <div class="projecttitlearea">
+                        <h3>Efficient VLSI Based Image Enhancement Using VHDL</h3>
+                        <span>07-04-2025</span>
+                    </div>
+                    <div class="dropdown">
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                </div>
+                <div class="subbox">
+                    <p>
+                        Image processing faces several challenges, particularly in low-light conditions where cameras struggle to achieve precise focus.
+                        Many camera systems rely on detecting contrast in dark environments, often leading to missed focus and blurred images.
+                        While Near Infrared flash can serve as an alternative, it is expensive and may not always align with user requirements due to its reflection-based working principle.
+                        This study proposes a hardware image enhancement system using Verilog HDL, simulated in ModelSim 6.4c and synthesized using Xilinx tools.
+                        Integrating Hardware Description Language in image processing enables direct hardware implementation through VLSI, demonstrating an enhancement efficiency of approximately 85% and significantly improving image clarity.
+                    </p>
+                </div>
             </div>
         </div>
 
-        <!-- Automatic blind time wreck control system using odium -->
-
-        <div class="projectouterbox">
-            <div class="mainbox">
-                <div class="projecticonbox">
-                    <i data-lucide="calendar"></i>
+        <div id="devops-container" class="hidden">
+            <div class="projectouterbox reveal-item">
+                <div class="mainbox">
+                    <div class="projecticonbox">
+                        <i data-lucide="calendar"></i>
+                    </div>
+                    <div class="projecttitlearea">
+                        <h3>Scalable CI/CD Orchestration using Jenkins, Nexus, and SonarQube</h3>
+                        <span>02-04-2026</span>
+                    </div>
+                    <div class="dropdown">
+                        <i data-lucide="chevron-down"></i>
+                    </div>
                 </div>
-
-                <div class="projecttitlearea">
-                    <h2>Automatic Blind Time Wreck Control System Using Odium</h2>
-                    <span>12-03-2024</span>
-                </div>
-                <div class="dropdown">
-                    <i data-lucide="chevron-down"></i>
-                </div>
-            </div>
-            <div class="subbox">
-                <p>The Automatic Blind Time Wreck Control System 
-                is developed to prevent road accidents that 
-                occur due to low visibility conditions such 
-                as fog. In such situations, maintaining 
-                proper distance and lane discipline becomes 
-                difficult, leading to collisions. The proposed
-                 system uses sensors to detect nearby 
-                 vehicles and obstacles in real time. 
-                 Unlike existing systems that only provide 
-                 alerts, this system introduces a magnetic 
-                 repulsion mechanism to automatically maintain 
-                 a safe distance between vehicles. This helps in 
-                 reducing collision risks and improving road safety. 
-                 The system aims to provide an effective and innovative 
-                 solution for accident prevention in poor visibility 
-                 conditions.
-                </p>
-            </div>
-        </div>
-
-
-        <!-- Snazzy Blinder using Beckon -->
-
-        <div class="projectouterbox">
-            <div class="mainbox">
-                <div class="projecticonbox">
-                    <i data-lucide="calendar"></i>
-                </div>
-                <div class="projecttitlearea">
-                    <h2>Snazzy Glider Using Beckon</h2>
-                    <span>28-09-2024</span> 
-                </div>
-                <div class="dropdown">
-                    <i data-lucide="chevron-down"></i>
+                <div class="subbox">
+                    <p>
+                        Designed and implemented a robust CI/CD pipeline to automate the build, test, and deployment phases of a Java-based web application.
+                        The infrastructure was provisioned on AWS EC2, featuring a fully integrated toolchain including Jenkins for orchestration, Maven for build automation, and GitHub for version control.
+                        The pipeline ensures high code quality by enforcing SonarQube static analysis gates before artifacts are stored.
+                        Compiled binaries are securely managed in Nexus Repository Manager for versioned storage, and the verified .war artifact is automatically deployed to Apache Tomcat, minimizing manual intervention and reducing deployment time.
+                    </p>
                 </div>
             </div>
-            <div class="subbox">
-                <p>
-                    The project "Snazzy Glider Using Beckon" 
-                    is to creating a wheeled glider system 
-                    that is controlled through hand gestures 
-                    using a flex sensor. This glider integrates 
-                    DC motors for driving the wheels, a motor 
-                    driver for precise motor control, and an LCD d
-                    isplay to provide real-time visual feedback on 
-                    movement directions and system status. The core 
-                    of the system lies in the flex sensor, which 
-                    captures hand gestures and translates them into 
-                    corresponding movement commands. By bending the 
-                    flex sensor in specific patterns, users can 
-                    control the glider's direction forward, backward, 
-                    left and right without physical contact with a 
-                    traditional controller. The LCD display adds an 
-                    additional layer of user interaction, displaying 
-                    the current movement commands and system 
-                    diagnostics to ensure a seamless user experience.
-                </p>
+
+            <div class="projectouterbox reveal-item">
+                <div class="mainbox">
+                    <div class="projecticonbox">
+                        <i data-lucide="calendar"></i>
+                    </div>
+                    <div class="projecttitlearea">
+                        <h3>Infrastructure Provisioning with Terraform</h3>
+                        <span>02-05-2026</span>
+                    </div>
+                    <div class="dropdown">
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                </div>
+                <div class="subbox">
+                    <p>
+                        Designed and automated the deployment of a complete AWS cloud environment using Terraform Infrastructure as Code (IaC).
+                        The project included creating a custom VPC with public and private subnets, launching EC2 instances, configuring S3 buckets for storage, and setting up IAM roles and policies for secure access management.
+                        Terraform modules and variables were used to make the infrastructure reusable, scalable, and easy to maintain.
+                        All configurations were version-controlled using Git, enabling consistent and repeatable deployments across different environments while reducing manual configuration errors.
+                    </p>
+                </div>
+            </div>
+
+            <div class="projectouterbox reveal-item">
+                <div class="mainbox">
+                    <div class="projecticonbox">
+                        <i data-lucide="calendar"></i>
+                    </div>
+                    <div class="projecttitlearea">
+                        <h3>System Monitoring Dashboard</h3>
+                        <span>02-05-2026</span>
+                    </div>
+                    <div class="dropdown">
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                </div>
+                <div class="subbox">
+                    <p>
+                        Implemented a real-time infrastructure monitoring solution using Prometheus and Grafana on a Linux server to track critical system performance metrics such as CPU utilization, memory consumption, disk usage, and system uptime.
+                        Configured Prometheus to collect and store metrics from monitored hosts, while Grafana was used to build interactive dashboards for data visualization and analysis.
+                        Developed alerting rules to proactively detect resource bottlenecks and system anomalies, enabling faster issue resolution and improved server reliability.
+                        Bash scripts were utilized for service automation, monitoring setup, and maintenance tasks.
+                    </p>
+                </div>
             </div>
         </div>
-
-
-        <!--CEREBROVASCULAR ACCIDENT DETECTOR USING FPGA-->
-        <div class="projectouterbox">
-            <div class="mainbox">
-                <div class="projecticonbox">
-                    <i data-lucide="calendar"></i>
-                </div>
-                <div class="projecttitlearea">
-                    <h2>Cerebrovascular Accident Detector Using FPGA</h2>
-                    <span>06-01-2025</span>
-                </div>
-                <div class="dropdown">
-                    <i data-lucide="chevron-down"></i>
-                </div>
-            </div>
-            <div class="subbox">
-                <p>
-                    An FPGA-based cerebrovascular accident 
-                    detector for real-time stroke diagnosis 
-                    and prediction is presented in this work. 
-                    In order to identify abnormal cerebral 
-                    activity suggestive of a stroke, the 
-                    system integrates biomedical signal 
-                    processing techniques and analyzes data 
-                    from blood flow sensors and EEG. FPGA 
-                    implementation guarantees high-speed 
-                    processing, low latency, parallel computation, 
-                    and energy efficiency, which makes it perfect 
-                    for real-time applications in contrast to 
-                    traditional microcontroller-based systems. 
-                    Continuous physiological data monitoring is 
-                    made possible by the optimized hardware 
-                    architecture, which uses machine learning 
-                    and digital signal processing (DSP) techniques 
-                    to produce immediate alarms when irregularities 
-                    related to stroke are detected. To improve 
-                    accessibility to stroke detection in clinical 
-                    and home healthcare settings, the system can also 
-                    be connected with telemedicine platforms for 
-                    remote patient monitoring. Its potential as a 
-                    trustworthy diagnostic tool is demonstrated by 
-                    experimental evaluations that show great accuracy 
-                    in identifying early stroke symptoms. This research 
-                    advances FPGA-based medical diagnostic systems by 
-                    offering a quick and effective stroke detection 
-                    method, opening the door for portable, real-time, 
-                    and efficient stroke monitoring devices.
-                </p>
-            </div>
-        </div>
-
-        <!-- Efficient VLSI Based Image Enhancement Using VHDL -->
-
-        <div class="projectouterbox">
-            <div class="mainbox">
-                <div class="projecticonbox">
-                    <i data-lucide="calendar"></i>
-                </div>
-                <div class="projecttitlearea">
-                    <h2>Efficient VLSI Based Image Enhancement Using VHDL</h2>
-                    <span>07-04-2025</span>
-                </div>
-                <div class="dropdown">
-                    <i data-lucide="chevron-down"></i>
-                </div>
-            </div>
-            <div class="subbox">
-                <p>
-                    Image processing faces several challenges, 
-                    particularly in low-light conditions where 
-                    cameras struggle to achieve precise focus. 
-                    Many camera systems on detecting 
-                    contrast in dark environments, often 
-                    leading to missed focus and blurred images. 
-                    Even when there is no camera or subject 
-                    motion, focus errors can still degrade 
-                    image quality. To overcome these 
-                    issues, software-based image enhancement 
-                    techniques are implemented to improve 
-                    the quality of images captured in darker 
-                    environments. While Near Infrared flash 
-                    can be used as an alternative, it is 
-                    expensive and may not always align with 
-                    user requirements due to its reflection-based 
-                    working principle. This study proposes an image 
-                    enhancement system using Verilog HDL, 
-                    simulated in Modelsim 6.4c, and synthesized 
-                    using the Xilinx tool. The integration of Hardware Description 
-                    Language in image processing replaces 
-                    traditional simulation methods, enabling 
-                    direct hardware implementation through 
-                    Very Large Scale Integration. 
-                    The proposed system demonstrates 
-                    an enhancement efficiency of 
-                    approximately 85%, significantly 
-                    improving image clarity compared 
-                    to conventional methods.
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <div id="devops-container" class="hidden">
-
-        <div class="projectouterbox">
-            <div class="mainbox">
-                <div class="projecticonbox">
-                    <i data-lucide="calendar"></i>
-                </div>
-                <div class="projecttitlearea">
-                    <h2>Scalable CI/CD Orchestration using Jenkins, Nexus, and SonarQube</h2>
-                    <span>02-04-2026</span>
-                </div>
-                <div class="dropdown">
-                    <i data-lucide="chevron-down"></i>
-                </div>
-            </div>
-            <div class="subbox">
-                <p>
-                    Designed and implemented a robust CI/CD 
-                    pipeline to automate the build, test, and 
-                    deployment phases of a Java-based web 
-                    application. The infrastructure was 
-                    provisioned on AWS EC2, featuring a fully 
-                    integrated toolchain including Jenkins 
-                    for orchestration, Maven for build 
-                    automation, and GitHub for version 
-                    control. The pipeline ensures high code 
-                    quality by enforcing SonarQube static 
-                    analysis gates before artifacts are 
-                    stored. Compiled binaries are securely 
-                    managed in Nexus Repository Manager for 
-                    versioned storage. The final verified .war 
-                    artifact is automatically deployed to an 
-                    Apache Tomcat server, minimizing manual 
-                    intervention and reducing deployment time.
-                </p>
-            </div>
-        </div>
-
-        <!-- Devops project two infrastructure based one -->
-
-        <div class="projectouterbox">
-            <div class="mainbox">
-                <div class="projecticonbox">
-                    <i data-lucide="calendar"></i>
-                </div>
-                <div class="projecttitlearea">
-                    <h2>Infrastructure Provisioning with Terraform</h2>
-                    <span>02-05-2026</span>
-                </div>
-                <div class="dropdown">
-                    <i data-lucide="chevron-down"></i>
-                </div>
-            </div>
-            <div class="subbox">
-                <p>
-                    Designed and automated the deployment of a complete AWS cloud environment using Terraform Infrastructure as Code (IaC). The project included creating a custom VPC with public and private subnets, launching EC2 instances, configuring S3 buckets for storage, and setting up IAM roles and policies for secure access management. Terraform modules and variables were used to make the infrastructure reusable, scalable, and easy to maintain. All configurations were version-controlled using Git, enabling consistent and repeatable deployments across different environments while reducing manual configuration errors.
-                </p>
-            </div>
-        </div>
-
-        <!-- Devops project three System monitor dashboard -->
-
-        <div class="projectouterbox">
-            <div class="mainbox">
-                <div class="projecticonbox">
-                    <i data-lucide="calendar"></i>
-                </div>
-                <div class="projecttitlearea">
-                    <h2>System Monitoring Dashboard</h2>
-                    <span>02-05-2026</span>
-                </div>
-                <div class="dropdown">
-                    <i data-lucide="chevron-down"></i>
-                </div>
-            </div>
-            <div class="subbox">
-                <p>
-                    Implemented a real-time infrastructure monitoring solution using Prometheus and Grafana on a Linux server to track critical system performance metrics such as CPU utilization, memory consumption, disk usage, and system uptime. Configured Prometheus to collect and store metrics from monitored hosts, while Grafana was used to create interactive dashboards for data visualization and analysis. Developed alerting rules to proactively detect resource bottlenecks and system anomalies, enabling faster issue resolution and improved server reliability. Bash scripts were utilized for service automation, monitoring setup, and maintenance tasks.
-                </p>
-            </div>
-        </div>
-
-    </div>
+    </section>
 
     <!-- Freelancing Section -->
     <section class="freelance-section" id="freelancing">
         <div class="freelance-header reveal-item">
-            <h1 class="freelance-heading">Freelancing</h1>
+            <span class="section-kicker">Client &amp; Live Products</span>
+            <h2 class="freelance-heading">Freelancing</h2>
             <p class="freelance-subheading">Client solutions &amp; live web products crafted with precision</p>
         </div>
 
@@ -539,7 +502,7 @@
                 </div>
                 <div class="freelance-card-body">
                     <span class="freelance-category">Automotive Showroom &amp; Marketplace</span>
-                    <h2>King Motors</h2>
+                    <h3>King Motors</h3>
                     <p>
                         Pre-owned bikes, scooters, e-vehicles &amp; cars showroom platform in Trichy featuring interactive vehicle categories, detailed specifications, and customer authentication.
                     </p>
@@ -570,7 +533,7 @@
                 </div>
                 <div class="freelance-card-body">
                     <span class="freelance-category">Instant Studio Image Compressor</span>
-                    <h2>MICKY.PRESS</h2>
+                    <h3>MICKY.PRESS</h3>
                     <p>
                         Privacy-first, on-device &amp; Cloud API studio image compressor deployed on Cloudflare Workers. Supports JPG, PNG, WebP, AVIF &amp; GIF with batching and custom presets.
                     </p>
@@ -602,7 +565,7 @@
                 </div>
                 <div class="freelance-card-body">
                     <span class="freelance-category">Heritage Silk &amp; Saree Storefront</span>
-                    <h2>KPP Silks &amp; Sarees</h2>
+                    <h3>KPP Silks &amp; Sarees</h3>
                     <p>
                         Crafting an elegant digital storefront for KPP Silks &amp; Sarees — showcasing timeless silk collections, bridal sarees, and seamless online browsing. Launching soon!
                     </p>
@@ -623,123 +586,160 @@
         </div>
     </section>
 
-    <!-- creating the experience box -->
-    <center>
-        <h1 class="experience" id="experience">Experience</h1>
-    </center>
-
-    <div class="Experiencebox">
-        <h2>Product Engineer - [Testing Team]</h2>
-        <h3>Tata Electronics Pvt. Ltd.</h3>
-        <p>Duration : 6(months)</p>
-        <a href="https://www.google.com/maps/place/TATA+Electronics+Product+and+Solutions+Pvt+Ltd/@12.7178048,80.0185739,17z/data=!4m14!1m7!3m6!1s0x3a52f9c0989ff441:0x3844ddfcbbb191f0!2sTATA+Electronics+Product+and+Solutions+Pvt+Ltd!8m2!3d12.7178048!4d80.0211542!16s%2Fg%2F11pqc2hv_f!3m5!1s0x3a52f9c0989ff441:0x3844ddfcbbb191f0!8m2!3d12.7178048!4d80.0211542!16s%2Fg%2F11pqc2hv_f?entry=ttu&g_ep=EgoyMDI2MDQxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank"><i class="fa-solid fa-location-dot"></i>Mahindra-City</a>
-        <h4>Key Responsibilities</h4>
-        <ul>
-            <li>Performed functional, reliability, and performance testing of semiconductor and electronic products to ensure compliance with quality standards.</li>
-            <li>Developed and executed detailed test plans, test cases, and validation procedures while automating repetitive testing processes using Bash scripting.</li>
-            <li>Worked extensively with Bash scripting to streamline testing tasks and automate workflows.</li>
-            <li>Analyzed large datasets, generated reports, and provided actionable insights that contributed to defect reduction and yield improvement.</li>
-            <li>Optimized testing workflows, enhanced processes, and contributed to improving overall product reliability through continuous monitoring.</li>
-        </ul>
-    </div>
-
-    <!-- going to create the achievement box -->
-
-    <center>
-        <h1 class="achievename">Professional Highlights</h1>
-    </center>
-    
-
-    <div class="achievement-container">
-        <div class="achievementbox">
-            <div class="achieveiconbox">
-                <i class="fa-solid fa-medal"></i>
-            </div>
-            <div class="achievement-content">
-                <h3>Project Presentation - 1st place</h3>
-                <h4>Velagapudi Ramakrishna Siddhartha Engineering College</h4>
-                <button>Title : Automatic Blind Time Wreck Control System</button>
-            </div>
+    <!-- Experience Section -->
+    <section class="experience-section" id="experience">
+        <div class="section-header reveal-item">
+            <span class="section-kicker">Career Journey</span>
+            <h2 class="experience">Experience</h2>
         </div>
 
-        <div class="achievementbox">
-            <div class="achieveiconbox">
-                <i class="fa-solid fa-medal"></i>
+        <div class="Experiencebox reveal-item">
+            <div class="exp-header">
+                <div>
+                    <h2>Product Engineer — Testing Team</h2>
+                    <h3>Tata Electronics Pvt. Ltd.</h3>
+                </div>
+                <div class="exp-meta">
+                    <span class="exp-duration"><i class="fa-regular fa-clock"></i> 6 Months</span>
+                    <a href="https://www.google.com/maps/place/TATA+Electronics+Product+and+Solutions+Pvt+Ltd/@12.7178048,80.0185739,17z/data=!4m14!1m7!3m6!1s0x3a52f9c0989ff441:0x3844ddfcbbb191f0!2sTATA+Electronics+Product+and+Solutions+Pvt+Ltd!8m2!3d12.7178048!4d80.0211542!16s%2Fg%2F11pqc2hv_f!3m5!1s0x3a52f9c0989ff441:0x3844ddfcbbb191f0!8m2!3d12.7178048!4d80.0211542!16s%2Fg%2F11pqc2hv_f?entry=ttu&g_ep=EgoyMDI2MDQxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="exp-location">
+                        <i class="fa-solid fa-location-dot"></i> Mahindra City
+                    </a>
+                </div>
             </div>
-            <div class="achievement-content">
-                <h3>Project Presentation - 3rd place</h3>
-                <h4>Kongunadu College of Enginnering and Technology</h4>
-                <button>Title : Snazzy Glider Using Beckon</button>
+
+            <h4>Key Responsibilities</h4>
+            <ul>
+                <li>Performed functional, reliability, and performance testing of semiconductor and electronic products to ensure compliance with quality standards.</li>
+                <li>Developed and executed detailed test plans, test cases, and validation procedures while automating repetitive testing processes using Bash scripting.</li>
+                <li>Streamlined engineering test workflows and automated data processing pipelines via Bash scripts.</li>
+                <li>Analyzed large test datasets, generated structured reports, and delivered actionable insights contributing to defect reduction and yield improvement.</li>
+                <li>Optimized testing workflows and enhanced overall product reliability through continuous performance monitoring.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements-section">
+        <div class="section-header reveal-item">
+            <span class="section-kicker">Recognition</span>
+            <h2 class="achievename">Professional Highlights</h2>
+        </div>
+
+        <div class="achievement-container">
+            <div class="achievementbox reveal-item" style="--card-delay: 0.08s;">
+                <div class="achieveiconbox">
+                    <i class="fa-solid fa-medal"></i>
+                </div>
+                <div class="achievement-content">
+                    <h3>Project Presentation — 1st Place</h3>
+                    <h4>Velagapudi Ramakrishna Siddhartha Engineering College</h4>
+                    <span class="achievement-pill">Title: Automatic Blind Time Wreck Control System</span>
+                </div>
+            </div>
+
+            <div class="achievementbox reveal-item" style="--card-delay: 0.2s;">
+                <div class="achieveiconbox">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <div class="achievement-content">
+                    <h3>Project Presentation — 3rd Place</h3>
+                    <h4>Kongunadu College of Engineering and Technology</h4>
+                    <span class="achievement-pill">Title: Snazzy Glider Using Beckon</span>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
-<!-- creating the connect box -->
-    <center>
-        <h1 class="nameconnect" id="contact">Get In Touch</h1>
-    </center>
-
-    <hr>
-
-    <div class="contactbox">
-        <h1>Mogan's</h1>
-        <h2>Portfolio</h2>
-
-        <a><i class="fa fa-paper-plane"></i> moganjana711@gmail.com</a>
-        <a><i class="fa-solid fa-phone"></i> +91 9080846985</a>
-        <a href="https://www.linkedin.com/in/mogan-j-711mic2004" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-        <a><i class="fa-solid fa-location-dot"></i> Chennai - 600063</a>
-
-        <div class="messagebox">
-            <form id="contact-form">
-                <h3>Enter name</h3>
-                <input class="messageinput" name="user_name" required>
-                <h3>Enter email</h3>
-                <input class="messageinput" name="user_email" type="email" required>
-                <h3>Enter phone-no.</h3>
-                <input class="messageinput" name="user_phone" type="number" required>
-                <h3>Enter subject</h3>
-                <input class="messageinput" name="subject">
-                <h3>Enter description</h3>
-                <textarea class="description" name="message" required></textarea>
-                
-                <button type="submit" id="send-button">SEND</button>
-            </form>
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-header reveal-item">
+            <span class="section-kicker">Let's Collaborate</span>
+            <h2 class="nameconnect">Get In Touch</h2>
         </div>
-    </div>
 
-    <hr>
+        <div class="contact-divider"></div>
 
-    <div class="optionsbutton">
-        <ul>
-            <li>
-                <a href="#home">Home</a>
-            </li>
-            <li>
-                <a href="#skills">Skills</a>
-            </li>
-            <li>
-                <a href="#project">Projects</a>
-            </li>
-            <li>
-                <a href="#freelancing">Freelancing</a>
-            </li>
-            <li>
-                <a href="#experience">Experience</a>
-            </li>
-            <li>
-                <a href="#contact">Contact</a>
-            </li>
-        </ul>
-    </div>
+        <div class="contactbox">
+            <div class="contact-info reveal-item">
+                <h1>Mogan's</h1>
+                <h2>Portfolio</h2>
+                <p class="contact-lead">
+                    Open to DevOps engineering roles, cloud infrastructure consulting, and freelance web development collaborations.
+                </p>
 
-    <hr>
+                <div class="contact-links">
+                    <a href="mailto:moganjana711@gmail.com">
+                        <i class="fa fa-paper-plane"></i>
+                        <span>moganjana711@gmail.com</span>
+                    </a>
+                    <a href="tel:+919080846985">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 9080846985</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mogan-j-711mic2004" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <div class="contact-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Chennai - 600063</span>
+                    </div>
+                </div>
+            </div>
 
-    
+            <div class="messagebox reveal-item" style="--card-delay: 0.15s;">
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="user_name">Name</label>
+                        <input id="user_name" class="messageinput" name="user_name" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="user_email">Email</label>
+                            <input id="user_email" class="messageinput" name="user_email" type="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user_phone">Phone No.</label>
+                            <input id="user_phone" class="messageinput" name="user_phone" type="tel" placeholder="+91 98765 43210" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input id="subject" class="messageinput" name="subject" placeholder="Project inquiry or role">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="description" name="message" placeholder="Tell me about your project or opportunity..." required></textarea>
+                    </div>
+
+                    <button type="submit" id="send-button">
+                        <span>SEND MESSAGE</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                    <div id="form-status" class="form-status" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="optionsbutton">
+        <div class="footer-inner">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#project">Projects</a></li>
+                <li><a href="#freelancing">Freelancing</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <p class="footer-copy">&copy; 2026 Mogan Janarthanan. Built with precision &amp; automation.</p>
+        </div>
+    </footer>
 
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
-      lucide.createIcons();
+        lucide.createIcons();
     </script>
     <script src="/static/script.js"></script>
 </body>

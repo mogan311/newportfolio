@@ -1,226 +1,243 @@
-// Step 1: Get all elements with class "mainbox"
-var boxes = document.querySelectorAll('.mainbox');
+document.addEventListener('DOMContentLoaded', () => {
+    // --- 1. PROJECT ACCORDIONS (DYNAMIC HEIGHT) ---
+    const mainBoxes = document.querySelectorAll('.mainbox');
+    mainBoxes.forEach((box) => {
+        box.addEventListener('click', () => {
+            const card = box.parentElement;
+            const subbox = card.querySelector('.subbox');
+            const isActive = card.classList.toggle('active');
 
-// Step 2: Go through each box one by one
-boxes.forEach(function(box) {
-
-    // Step 3: When the box is clicked
-    box.addEventListener('click', function() {
-
-        // Step 4: Find the parent and add/remove "active" class
-        box.parentElement.classList.toggle('active');
-
-    });
-
-});
-
-
-// Grab the Buttons
-var btnAcademic = document.querySelector('.academic');
-var btnDevops = document.querySelector('.devops');
-
-// Grab the Containers
-var containerAcademic = document.getElementById('academic-container');
-var containerDevops = document.getElementById('devops-container');
-
-// Listen for clicks on the Academic Button
-btnAcademic.addEventListener('click', () => {
-    // 1. Show Academic, Hide DevOps
-    containerAcademic.classList.remove('hidden');
-    containerDevops.classList.add('hidden');
-    
-    // 2. Change button colors (Moves the 'active' class)
-    btnAcademic.classList.add('active');
-    btnDevops.classList.remove('active');
-});
-
-// Listen for clicks on the DevOps Button
-btnDevops.addEventListener('click', () => {
-    // 1. Show DevOps, Hide Academic
-    containerDevops.classList.remove('hidden');
-    containerAcademic.classList.add('hidden');
-    
-    // 2. Change button colors (Moves the 'active' class)
-    btnDevops.classList.add('active');
-    btnAcademic.classList.remove('active');
-});
-
-// Force the Academic button to "click" itself the moment the page loads
-btnAcademic.click();
-
-// --- SMART STICKY NAVBAR LOGIC ---
-
-let lastScrollTop = 0; // Keeps track of where you were
-var navbar = document.querySelector('.options'); // Grabs your navbar
-
-window.addEventListener('scroll', function() {
-    // Get the current scroll position
-    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
-    if (scrollTop > lastScrollTop) {
-    navbar.style.transform = "translateY(-100%)";
-    } else {
-        navbar.style.transform = "translateY(0)";
-    }
-    
-    // Update the last position for the next movement
-    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; 
-});
-
-document.getElementById('contact-form').addEventListener('submit', function(event) {
-    event.preventDefault();
-
-    const btn = document.getElementById('send-button');
-
-    // Block disposable/spam email domains
-    const blockedDomains = [
-        'tempmail.com', 'throwaway.email', 'mailinator.com', 'guerrillamail.com',
-        'yopmail.com', 'sharklasers.com', 'trashmail.com', 'dispostable.com',
-        'maildrop.cc', 'spam4.me', 'fakeinbox.com', 'temp-mail.org',
-        '10minutemail.com', 'getnada.com', 'discard.email'
-    ];
-
-    const emailInput = document.querySelector('input[name="user_email"]').value.trim();
-    const emailDomain = emailInput.split('@')[1]?.toLowerCase();
-
-    if (!emailDomain || blockedDomains.includes(emailDomain)) {
-        alert('Please use a valid, permanent email address.');
-        return;
-    }
-
-    btn.innerText = 'Sending...';
-
-    // 1. Package the data exactly how Python expects it
-    const formData = {
-        user_name: document.querySelector('input[name="user_name"]').value,
-        user_email: document.querySelector('input[name="user_email"]').value,
-        user_phone: document.querySelector('input[name="user_phone"]').value,
-        message: document.querySelector('textarea[name="message"]').value
-    };
-
-    // 2. Send the data to your local Python server
-    fetch('/send-email', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(formData)
-    })
-    .then(response => response.json())
-    .then(data => {
-        // 3. Handle the response from Python
-        if (data.status === 'success') {
-            alert('Message Sent Successfully!');
-            document.getElementById('contact-form').reset();
-        } else {
-            alert('Server error: Could not send message.');
-        }
-    })
-    .catch(error => {
-        alert('Could not connect to the backend server. Is Python running?');
-    })
-    .finally(() => {
-        btn.innerText = 'SEND';
-    });
-});
-
-
-// animating the frame here
-document.addEventListener("DOMContentLoaded", function() {
-
-    // Check if the animation has already played before
-    if (localStorage.getItem('introAnimated')) {
-        // Already played — just make all elements visible immediately, no animation
-        document.querySelectorAll('.intro a, .photo').forEach((el) => {
-            el.style.opacity = '1';
-            el.style.transform = 'none';
-            el.style.animation = 'none';
-        });
-        return; // Stop here, don't set up the observer
-    }
-
-    // First time visit — run the animation
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('show-element');
-                observer.unobserve(entry.target);
+            if (subbox) {
+                subbox.style.maxHeight = isActive ? `${subbox.scrollHeight + 28}px` : '0px';
             }
         });
-    }, { threshold: 0.1 });
+    });
 
-    const animatedElements = document.querySelectorAll('.intro a, .photo');
-    animatedElements.forEach((el) => observer.observe(el));
+    // --- 2. PROJECT TAB SWITCHER (ACADEMIC / DEVOPS) ---
+    const btnAcademic = document.querySelector('.academic');
+    const btnDevops = document.querySelector('.devops');
+    const containerAcademic = document.getElementById('academic-container');
+    const containerDevops = document.getElementById('devops-container');
 
-    // Mark as played so it never runs again
-    localStorage.setItem('introAnimated', 'true');
-});
+    function revealContainerItems(container) {
+        if (!container) return;
+        container.querySelectorAll('.reveal-item').forEach((item, idx) => {
+            item.style.setProperty('--card-delay', `${idx * 0.06}s`);
+            requestAnimationFrame(() => item.classList.add('is-visible'));
+        });
+    }
 
+    if (btnAcademic && btnDevops && containerAcademic && containerDevops) {
+        btnAcademic.addEventListener('click', () => {
+            containerAcademic.classList.remove('hidden');
+            containerDevops.classList.add('hidden');
+            btnAcademic.classList.add('active');
+            btnDevops.classList.remove('active');
+            revealContainerItems(containerAcademic);
+        });
 
+        btnDevops.addEventListener('click', () => {
+            containerDevops.classList.remove('hidden');
+            containerAcademic.classList.add('hidden');
+            btnDevops.classList.add('active');
+            btnAcademic.classList.remove('active');
+            revealContainerItems(containerDevops);
+        });
+    }
 
-// Grab the elements
-const skillBoxes = document.querySelectorAll('.skillsinnerbox');
-const darkOverlay = document.getElementById('dark-overlay');
-const allPopups = document.querySelectorAll('.skill-popup');
-const body = document.body;
+    // --- 3. SMART STICKY NAVBAR, MOBILE DRAWER & ACTIVE LINKS ---
+    const navbar = document.getElementById('navbar');
+    const navToggle = document.getElementById('nav-toggle');
+    const navElement = navbar ? navbar.querySelector('nav') : null;
+    const navLinks = document.querySelectorAll('.nav-link');
+    let lastScrollTop = 0;
 
-// 1. Loop through every skill box on the page
-skillBoxes.forEach(box => {
-    box.addEventListener('click', () => {
-        // Find out which skill was clicked (e.g., "maven")
-        const targetSkill = box.getAttribute('data-target');
-        
-        // If it has a target, open the overlay and the specific popup
-        if (targetSkill) {
-            darkOverlay.classList.add('active');
-            body.classList.add('locked-screen');
-            
-            // Find the matching popup (e.g., "popup-maven") and show it
+    if (navToggle && navElement) {
+        navToggle.addEventListener('click', () => {
+            const isOpen = navElement.classList.toggle('open');
+            navToggle.classList.toggle('open', isOpen);
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+                navElement.classList.remove('open');
+                navToggle.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+
+    const trackedSections = Array.from(document.querySelectorAll('section[id], div.hero-backdrop[id]'));
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const menuOpen = navElement && navElement.classList.contains('open');
+
+        if (navbar) {
+            navbar.classList.toggle('scrolled', scrollTop > 20);
+
+            if (!menuOpen && scrollTop > 120 && scrollTop > lastScrollTop) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+        }
+
+        lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+
+        // Highlight active nav link
+        let currentId = 'home';
+        trackedSections.forEach((section) => {
+            const top = section.offsetTop - 160;
+            if (scrollTop >= top) {
+                currentId = section.id;
+            }
+        });
+
+        navLinks.forEach((link) => {
+            const hrefId = link.getAttribute('href')?.replace('#', '');
+            link.classList.toggle('active', hrefId === currentId);
+        });
+    }, { passive: true });
+
+    // --- 4. SKILL DETAIL MODALS ---
+    const skillButtons = document.querySelectorAll('.skillsinnerbox[data-target]');
+    const darkOverlay = document.getElementById('dark-overlay');
+    const allPopups = document.querySelectorAll('.skill-popup');
+    const closeButtons = document.querySelectorAll('.popup-close');
+
+    function closeAllSkillPopups() {
+        if (!darkOverlay) return;
+        darkOverlay.classList.remove('active');
+        darkOverlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('locked-screen');
+        allPopups.forEach((popup) => popup.classList.remove('active-popup'));
+    }
+
+    skillButtons.forEach((box) => {
+        box.addEventListener('click', () => {
+            const targetSkill = box.getAttribute('data-target');
             const targetPopup = document.getElementById(`popup-${targetSkill}`);
-            if (targetPopup) {
+            if (targetPopup && darkOverlay) {
+                allPopups.forEach((popup) => popup.classList.remove('active-popup'));
+                darkOverlay.classList.add('active');
+                darkOverlay.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('locked-screen');
                 targetPopup.classList.add('active-popup');
             }
-        }
+        });
     });
-});
 
-// 2. When the dark screen is clicked: Hide overlay and ALL popups
-darkOverlay.addEventListener('click', (e) => {
-    // This makes sure clicking inside the white box doesn't close it!
-    if (e.target === darkOverlay) {
-        darkOverlay.classList.remove('active');
-        body.classList.remove('locked-screen');
-        
-        // Hide all popups so the next one opens clean
-        allPopups.forEach(popup => {
-            popup.classList.remove('active-popup');
+    closeButtons.forEach((btn) => {
+        btn.addEventListener('click', closeAllSkillPopups);
+    });
+
+    if (darkOverlay) {
+        darkOverlay.addEventListener('click', (e) => {
+            if (e.target === darkOverlay) {
+                closeAllSkillPopups();
+            }
         });
     }
-});
 
-// --- FREELANCING SECTION: SCROLL REVEAL & INTERACTIVE ANIMATIONS ---
-document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && darkOverlay && darkOverlay.classList.contains('active')) {
+            closeAllSkillPopups();
+        }
+    });
+
+    // --- 5. CONTACT FORM SUBMISSION WITH INLINE FEEDBACK ---
+    const contactForm = document.getElementById('contact-form');
+    const sendBtn = document.getElementById('send-button');
+    const formStatus = document.getElementById('form-status');
+
+    function showFormStatus(message, type) {
+        if (!formStatus) return;
+        formStatus.textContent = message;
+        formStatus.className = `form-status ${type}`;
+    }
+
+    if (contactForm && sendBtn) {
+        contactForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const blockedDomains = [
+                'tempmail.com', 'throwaway.email', 'mailinator.com', 'guerrillamail.com',
+                'yopmail.com', 'sharklasers.com', 'trashmail.com', 'dispostable.com',
+                'maildrop.cc', 'spam4.me', 'fakeinbox.com', 'temp-mail.org',
+                '10minutemail.com', 'getnada.com', 'discard.email'
+            ];
+
+            const emailInput = contactForm.querySelector('input[name="user_email"]').value.trim();
+            const emailDomain = emailInput.split('@')[1]?.toLowerCase();
+
+            if (!emailDomain || blockedDomains.includes(emailDomain)) {
+                showFormStatus('Please use a valid, permanent email address.', 'error');
+                return;
+            }
+
+            const btnText = sendBtn.querySelector('span');
+            sendBtn.disabled = true;
+            if (btnText) btnText.textContent = 'SENDING...';
+            if (formStatus) {
+                formStatus.textContent = '';
+                formStatus.className = 'form-status';
+            }
+
+            const formData = {
+                user_name: contactForm.querySelector('input[name="user_name"]').value.trim(),
+                user_email: emailInput,
+                user_phone: contactForm.querySelector('input[name="user_phone"]').value.trim(),
+                subject: contactForm.querySelector('input[name="subject"]').value.trim(),
+                message: contactForm.querySelector('textarea[name="message"]').value.trim()
+            };
+
+            fetch('/send-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            })
+            .then((response) => response.json())
+            .then((data) => {
+                if (data.status === 'success') {
+                    showFormStatus('Message sent successfully! Thank you for reaching out.', 'success');
+                    contactForm.reset();
+                } else {
+                    showFormStatus(data.message || 'Server error: Could not send message.', 'error');
+                }
+            })
+            .catch(() => {
+                showFormStatus('Unable to reach the server right now. Please email moganjana711@gmail.com directly.', 'error');
+            })
+            .finally(() => {
+                sendBtn.disabled = false;
+                if (btnText) btnText.textContent = 'SEND MESSAGE';
+            });
+        });
+    }
+
+    // --- 6. UNIFIED SCROLL REVEAL ---
     const revealItems = document.querySelectorAll('.reveal-item');
-
     if ('IntersectionObserver' in window) {
         const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('is-visible');
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.15 });
+        }, { threshold: 0.12 });
 
-        revealItems.forEach(item => revealObserver.observe(item));
+        revealItems.forEach((item) => revealObserver.observe(item));
     } else {
-        revealItems.forEach(item => item.classList.add('is-visible'));
+        revealItems.forEach((item) => item.classList.add('is-visible'));
     }
 
-    // Cursor spotlight glow & subtle 3D tilt on desktop hover
+    // --- 7. FREELANCING CARD SPOTLIGHT & SUBTLE 3D TILT ---
     if (window.matchMedia('(hover: hover)').matches) {
         const freelanceCards = document.querySelectorAll('.freelance-card');
-        freelanceCards.forEach(card => {
+        freelanceCards.forEach((card) => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
@@ -233,7 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const rotateX = ((y / rect.height) - 0.5) * -6;
                 card.style.transitionDelay = '0s';
                 card.style.transitionDuration = '0.12s';
-                card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-12px) scale(1.015)`;
+                card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px) scale(1.015)`;
             });
 
             card.addEventListener('mouseleave', () => {
@@ -244,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Interactive feedback for KPP Silks & Sarees "Stay Tuned" button
+    // --- 8. KPP SILKS & SAREES "STAY TUNED" BUTTON FEEDBACK ---
     const stayTunedBtn = document.getElementById('kpp-stay-tuned-btn');
     if (stayTunedBtn) {
         const label = stayTunedBtn.querySelector('span');
@@ -265,5 +282,3 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
-
-
