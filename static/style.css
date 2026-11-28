@@ -23,7 +23,13 @@ body{
     left: 0;
     z-index: 1000;
     margin-bottom: 200px;
-    opacity: 0.8;
+    opacity: 0.92;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    box-sizing: border-box;
 
     transition: transform 0.3s ease-in-out;
 }
@@ -36,22 +42,25 @@ body{
 .options h1{
     font-weight: 300;
     font-size: 48px;
-    padding-top: 30px;
-    padding-left: 30px;
-    display: inline-block;
-
+    margin: 0;
+    white-space: nowrap;
 }
 .options ul,
 .options li{
     display: inline-block;
 }
 .options ul{
-    margin-left: 350px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
 }
 .options li{
-    padding: 20px;
+    padding: 16px 18px;
     font-size: 20px;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .options li:hover {
@@ -937,11 +946,478 @@ body.locked-screen {
     50%      { border-color: #333333; }
 }
 
+/* =====================================================
+   FREELANCING SECTION & ANIMATIONS
+   ===================================================== */
+.freelance-section {
+    max-width: 1180px;
+    margin: 110px auto 40px auto;
+    padding: 0 28px;
+    box-sizing: border-box;
+}
 
+.freelance-header {
+    text-align: center;
+    margin-bottom: 56px;
+}
 
+.freelance-heading {
+    font-size: 52px;
+    color: #1d1d1d;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+    position: relative;
+    display: inline-block;
+}
 
+.freelance-heading::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    width: 72px;
+    height: 4px;
+    background: linear-gradient(90deg, #003B26, #C9972E, #B55222);
+    border-radius: 999px;
+    transform: translateX(-50%) scaleX(0.4);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
+.freelance-header.is-visible .freelance-heading::after {
+    transform: translateX(-50%) scaleX(1);
+}
 
+.freelance-subheading {
+    font-family: 'Libre Franklin', sans-serif;
+    font-weight: 300;
+    font-size: 19px;
+    color: #0a6b4f;
+    margin-top: 16px;
+}
+
+.freelance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* Scroll-reveal entrance */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(38px) scale(0.97);
+    transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0s),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0s);
+}
+
+.reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.freelance-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 32px rgba(0, 59, 38, 0.1);
+    border: 1px solid rgba(0, 59, 38, 0.08);
+    transform-style: preserve-3d;
+    transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease;
+}
+
+.freelance-card:hover {
+    transform: translateY(-12px) scale(1.015);
+    box-shadow: 0 24px 48px rgba(0, 59, 38, 0.2);
+    border-color: rgba(10, 107, 79, 0.3);
+    transition-delay: 0s;
+    transition-duration: 0.32s;
+}
+
+/* Cursor-tracked radial spotlight */
+.freelance-card-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(201, 151, 46, 0.14),
+        transparent 60%
+    );
+    transition: opacity 0.35s ease;
+    z-index: 3;
+}
+
+.freelance-card:hover .freelance-card-glow {
+    opacity: 1;
+}
+
+/* Card top banner */
+.freelance-card-banner {
+    position: relative;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.banner-motors {
+    background: linear-gradient(135deg, #003B26 0%, #0a6b4f 60%, #168564 100%);
+}
+
+.banner-compressor {
+    background: linear-gradient(135deg, #1b2838 0%, #0a6b4f 55%, #C9972E 120%);
+}
+
+.banner-silks {
+    background: linear-gradient(135deg, #5e2112 0%, #B55222 50%, #C9972E 100%);
+}
+
+.banner-pattern {
+    position: absolute;
+    inset: -40%;
+    background-image: radial-gradient(rgba(243, 238, 225, 0.14) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    animation: patternDrift 18s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes patternDrift {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(36px, 36px, 0); }
+}
+
+.freelance-icon-wrap {
+    position: relative;
+    z-index: 2;
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    background: rgba(243, 238, 225, 0.16);
+    border: 1px solid rgba(243, 238, 225, 0.35);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #F3EEE1;
+    font-size: 30px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    animation: floatIcon 4s ease-in-out infinite;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+}
+
+.freelance-card:nth-child(2) .freelance-icon-wrap {
+    animation-delay: 0.7s;
+}
+
+.freelance-card:nth-child(3) .freelance-icon-wrap {
+    animation-delay: 1.4s;
+}
+
+.freelance-card:hover .freelance-icon-wrap {
+    transform: scale(1.12) rotate(-4deg);
+    background: rgba(243, 238, 225, 0.28);
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-7px); }
+}
+
+/* Status badges */
+.status-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+}
+
+.status-live {
+    background: rgba(0, 59, 38, 0.78);
+    color: #7bf1b8;
+    border: 1px solid rgba(123, 241, 184, 0.4);
+}
+
+.status-soon {
+    background: rgba(51, 51, 51, 0.78);
+    color: #ffe29a;
+    border: 1px solid rgba(255, 226, 154, 0.45);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    position: relative;
+}
+
+.status-live .status-dot {
+    background-color: #2ae7b1;
+    box-shadow: 0 0 0 0 rgba(42, 231, 177, 0.7);
+    animation: pulseLive 1.8s infinite;
+}
+
+.status-soon .status-dot {
+    background-color: #f6c453;
+    box-shadow: 0 0 0 0 rgba(246, 196, 83, 0.75);
+    animation: pulseSoon 2s infinite;
+}
+
+@keyframes pulseLive {
+    0%   { box-shadow: 0 0 0 0 rgba(42, 231, 177, 0.75); }
+    70%  { box-shadow: 0 0 0 9px rgba(42, 231, 177, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(42, 231, 177, 0); }
+}
+
+@keyframes pulseSoon {
+    0%   { box-shadow: 0 0 0 0 rgba(246, 196, 83, 0.8); }
+    70%  { box-shadow: 0 0 0 9px rgba(246, 196, 83, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(246, 196, 83, 0); }
+}
+
+/* Card content */
+.freelance-card-body {
+    padding: 26px 24px 26px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.freelance-category {
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #B55222;
+    margin-bottom: 8px;
+}
+
+.freelance-card-body h2 {
+    font-size: 25px;
+    color: #003B26;
+    margin-bottom: 12px;
+    line-height: 1.25;
+}
+
+.freelance-card-body p {
+    font-family: 'Libre Franklin', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #3f4a45;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.freelance-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.freelance-tags span {
+    background: #F3EEE1;
+    color: #003B26;
+    border: 1px solid rgba(0, 59, 38, 0.14);
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.freelance-card:hover .freelance-tags span {
+    background: #E3D2B4;
+}
+
+/* CTA Button */
+.freelance-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 18px;
+    border-radius: 12px;
+    background: #003B26;
+    color: #F3EEE1;
+    text-decoration: none;
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition:
+        background-color 0.3s ease,
+        transform 0.25s ease,
+        box-shadow 0.3s ease;
+}
+
+.freelance-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.22),
+        transparent
+    );
+    transition: left 0.55s ease;
+}
+
+.freelance-btn:hover::before {
+    left: 140%;
+}
+
+.freelance-btn:hover {
+    background: #0a6b4f;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 59, 38, 0.25);
+}
+
+.freelance-btn i {
+    font-size: 14px;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.freelance-btn:hover i {
+    transform: translate(3px, -3px);
+}
+
+/* Special Upcoming / Stay Tuned Card Styling */
+.freelance-card--upcoming {
+    border: 1.5px dashed rgba(181, 82, 34, 0.45);
+    background: linear-gradient(180deg, #ffffff 0%, #fdf9f1 100%);
+}
+
+.freelance-card--upcoming:hover {
+    border-color: #C9972E;
+    box-shadow: 0 24px 48px rgba(181, 82, 34, 0.18);
+}
+
+.freelance-shimmer-sweep {
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 240, 200, 0.35) 50%,
+        transparent 100%
+    );
+    animation: cardShimmer 4.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 3;
+}
+
+@keyframes cardShimmer {
+    0%   { left: -120%; }
+    45%  { left: 150%; }
+    100% { left: 150%; }
+}
+
+.upcoming-progress {
+    width: 100%;
+    height: 6px;
+    background: rgba(201, 151, 46, 0.2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.upcoming-progress-bar {
+    width: 65%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #B55222, #C9972E, #B55222);
+    background-size: 200% 100%;
+    animation: progressGlow 2.4s linear infinite;
+}
+
+@keyframes progressGlow {
+    0%   { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+}
+
+.freelance-btn--soon {
+    background: linear-gradient(135deg, #B55222, #C9972E);
+    color: #ffffff;
+}
+
+.freelance-btn--soon:hover {
+    background: linear-gradient(135deg, #9d4318, #b88722);
+    box-shadow: 0 8px 18px rgba(181, 82, 34, 0.28);
+}
+
+.freelance-btn--soon i {
+    animation: hourglassFlip 3.2s ease-in-out infinite;
+}
+
+.freelance-btn--soon:hover i {
+    transform: none;
+}
+
+@keyframes hourglassFlip {
+    0%, 70%  { transform: rotate(0deg); }
+    85%, 100% { transform: rotate(180deg); }
+}
+
+.freelance-btn--soon.pulse-feedback {
+    animation: btnPulseClick 0.45s ease;
+}
+
+@keyframes btnPulseClick {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(0.96); }
+    100% { transform: scale(1); }
+}
+
+/* Tablet layout */
+@media (max-width: 1024px) {
+    .options h1 {
+        font-size: 34px;
+    }
+    .options li {
+        padding: 12px 10px;
+        font-size: 16px;
+    }
+    .freelance-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 /* from here the alignment have been done for mobile screen view */
 @media (max-width: 768px) {
@@ -958,9 +1434,9 @@ body.locked-screen {
   }
 
   /* Navbar */
-  .options { height: auto; padding-bottom: 10px; }
-  .options h1 { font-size: 28px; padding-top: 15px; display: block; }
-  .options ul { margin-left: 0; display: flex; flex-wrap: wrap; padding: 10px; }
+  .options { height: auto; padding: 0 0 10px 0; display: block; }
+  .options h1 { font-size: 28px; padding-top: 15px; padding-left: 20px; display: block; }
+  .options ul { margin-left: 0; display: flex; flex-wrap: wrap; padding: 10px; gap: 0; }
   .options li { padding: 8px 10px; font-size: 15px; margin-left: 10px; }
 
   /* Intro / Hero */
@@ -1019,7 +1495,15 @@ body.locked-screen {
     .dropdown i{font-size: 15px;}
     .subbox p{font-size: 8px;}
 
-
+  /* Freelancing */
+  .freelance-section { margin: 55px auto 25px auto; padding: 0 18px; }
+  .freelance-header { margin-bottom: 34px; }
+  .freelance-heading { font-size: 38px; }
+  .freelance-subheading { font-size: 15px; }
+  .freelance-grid { grid-template-columns: 1fr; gap: 22px; }
+  .freelance-card-banner { height: 130px; }
+  .freelance-card-body { padding: 20px 18px; }
+  .freelance-card-body h2 { font-size: 22px; }
 
   /* Experience */
   .experience{ font-size: 40px; margin-top: 20px; margin-bottom: 10px;}

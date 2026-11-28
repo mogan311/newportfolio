@@ -198,3 +198,72 @@ darkOverlay.addEventListener('click', (e) => {
     }
 });
 
+// --- FREELANCING SECTION: SCROLL REVEAL & INTERACTIVE ANIMATIONS ---
+document.addEventListener('DOMContentLoaded', () => {
+    const revealItems = document.querySelectorAll('.reveal-item');
+
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealItems.forEach(item => revealObserver.observe(item));
+    } else {
+        revealItems.forEach(item => item.classList.add('is-visible'));
+    }
+
+    // Cursor spotlight glow & subtle 3D tilt on desktop hover
+    if (window.matchMedia('(hover: hover)').matches) {
+        const freelanceCards = document.querySelectorAll('.freelance-card');
+        freelanceCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+
+                const rotateY = ((x / rect.width) - 0.5) * 6;
+                const rotateX = ((y / rect.height) - 0.5) * -6;
+                card.style.transitionDelay = '0s';
+                card.style.transitionDuration = '0.12s';
+                card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-12px) scale(1.015)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transitionDelay = '0s';
+                card.style.transitionDuration = '0.35s';
+                card.style.transform = '';
+            });
+        });
+    }
+
+    // Interactive feedback for KPP Silks & Sarees "Stay Tuned" button
+    const stayTunedBtn = document.getElementById('kpp-stay-tuned-btn');
+    if (stayTunedBtn) {
+        const label = stayTunedBtn.querySelector('span');
+        let resetTimer = null;
+
+        stayTunedBtn.addEventListener('click', () => {
+            stayTunedBtn.classList.remove('pulse-feedback');
+            void stayTunedBtn.offsetWidth;
+            stayTunedBtn.classList.add('pulse-feedback');
+
+            if (label) {
+                label.textContent = 'Launching Soon — Stay Tuned!';
+                clearTimeout(resetTimer);
+                resetTimer = setTimeout(() => {
+                    label.textContent = 'Stay Tuned';
+                }, 2200);
+            }
+        });
+    }
+});
+
+
